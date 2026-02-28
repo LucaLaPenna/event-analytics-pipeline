@@ -1,0 +1,15 @@
+# Terraform state / local terraform
+infrastructure/terraform.tfstate
+infrastructure/terraform.tfstate.backup
+infrastructure/.terraform/
+
+# Local env / secrets
+frontend/.env
+.env
+
+# Build artifacts / packages
+backend/**/*.zip
+backend/lambda/*.zip
+node_modules/
+dist/
+build/

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-analytics-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: event-analytics-frontend
+  template:
+    metadata:
+      labels:
+        app: event-analytics-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: <ECR-REPOSITORY-URL>:latest
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "100m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: event-analytics-frontend
+spec:
+  selector:
+    app: event-analytics-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
